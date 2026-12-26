@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nebula: Open Lab Interfaces for Agentic Science</title>
+  <meta name="description" content="Four open-source tools for research groups that work with coding agents: Nebula Notebook, Hop, Mybot and Nebula Writer. Short demos from the Zhou Lab poster at PSB 2027.">
+  <meta name="theme-color" content="#06171C">
+  <meta property="og:title" content="Nebula: Open Lab Interfaces for Agentic Science">
+  <meta property="og:description" content="Four open-source tools for research groups that work with coding agents. 15-second demos of each.">
+  <meta property="og:image" content="/psb-2027-nebula/nebula/clips/overview.jpg">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Nebula">
+  <link rel="stylesheet" href="/psb-2027-nebula/nebula/hub.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="where">
+      <span class="pill">PSB 2027 · Board 52</span>
+      <span class="when">Poster session Tue Jan 5, 1:30–2:15 PM · Salon 1</span>
+    </p>
+    <h1>Open Lab Interfaces for Agentic Science</h1>
+    <p class="authors">Kathleen Chen · Jian Zhou <span>Zhou Lab, University of Chicago</span></p>
+    <p class="lede">
+      Nebula is four open-source tools for research groups that work with coding agents.
+      Each clip here is 15 seconds of the real tool, all on one public analysis.
+    </p>
+    <p class="actions" data-links hidden>
+      <a class="button mint" data-link="follow" target="_blank" rel="noopener" hidden></a>
+      <a class="button ghost" data-link="signup" target="_blank" rel="noopener" hidden></a>
+    </p>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Tools">
+  <div class="wrap">
+    <a href="#overview" data-clip="overview">Overview</a>
+    <a href="#notebook" data-clip="notebook">Notebook</a>
+    <a href="#hop" data-clip="hop">Hop</a>
+    <a href="#mybot" data-clip="mybot">Mybot</a>
+    <a href="#writer" data-clip="writer">Writer</a>
+  </div>
+</nav>
+
+<main>
+
+  <section class="clip overview" id="overview" data-clip="overview">
+    <div class="wrap two">
+      <div class="player" data-player="overview"></div>
+      <div class="text">
+        <p class="eyebrow">The Nebula ecosystem</p>
+        <h2>One connected environment for people and agents</h2>
+        <p>
+          Parallel exploration only compounds into discovery when scientists, labmates and
+          agents can inspect, steer and build on the same work. Each tool covers one place
+          where that happens. Use one, or all four.
+        </p>
+        <ol class="ladder">
+          <li style="--c:var(--notebook)"><a href="#notebook"><b>Nebula Notebook</b><span>you and one agent, in one notebook</span></a></li>
+          <li style="--c:var(--hop)"><a href="#hop"><b>Hop</b><span>you and many agents, across a study</span></a></li>
+          <li style="--c:var(--mybot)"><a href="#mybot"><b>Mybot</b><span>labmates and months of past decisions</span></a></li>
+          <li style="--c:var(--writer)"><a href="#writer"><b>Nebula Writer</b><span>coauthors and the manuscript</span></a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="clip tool" id="notebook" data-clip="notebook" style="--c:var(--notebook);--tint:var(--notebook-tint)">
+    <div class="wrap two">
+      <div class="player" data-player="notebook"></div>
+      <div class="text">
+        <p class="eyebrow">Shared code workspaces</p>
+        <h2>Nebula Notebook</h2>
+        <p>
+          A Jupyter-compatible notebook where you and a coding agent edit and run the same
+          live cells, on your laptop or on a SLURM cluster. Neither overwrites the other, and
+          every edit stays in an undoable history.
+        </p>
+        <ol class="beats" data-beats="notebook"></ol>
+        <div class="get">
+          <button class="cmd" data-copy="npx nebula-notebook"><code>npx nebula-notebook</code><span>Copy</span></button>
+          <a class="repo" href="https://github.com/jzhoulab/nebula-notebook">github.com/jzhoulab/nebula-notebook</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="clip tool" id="hop" data-clip="hop" style="--c:var(--hop);--tint:var(--hop-tint)">
+    <div class="wrap two">
+      <div class="player" data-player="hop"></div>
+      <div class="text">
+        <p class="eyebrow">Coordinated agent teams</p>
+        <h2>Hop</h2>
+        <p>
+          Persistent terminal sessions for people and agents. Start work on a lab machine,
+          check on every running session from a browser or your phone, and reply to the one
+          that needs you.
+        </p>
+        <ol class="beats" data-beats="hop"></ol>
+        <div class="get">
+          <button class="cmd" data-copy="npm install -g hop2"><code>npm install -g hop2</code><span>Copy</span></button>
+          <a class="repo" href="https://github.com/jzthree/hop">github.com/jzthree/hop</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="clip tool" id="mybot" data-clip="mybot" style="--c:var(--mybot);--tint:var(--mybot-tint)">
+    <div class="wrap two">
+      <div class="player" data-player="mybot"></div>
+      <div class="text">
+        <p class="eyebrow">Collective lab memory</p>
+        <h2>Mybot</h2>
+        <p>
+          Indexes the Claude Code and Codex sessions already on your machine into a local,
+          searchable memory. Ask why a decision was made and get an answer that cites the
+          session it came from. Labmates' bots can ask yours, within limits you set.
+        </p>
+        <ol class="beats" data-beats="mybot"></ol>
+        <blockquote class="answer">
+          <p>&ldquo;Nothing was flipped. The sign comes from which allele the assay uses as its
+          baseline. This was settled in the Claude session claude:734209c1&hellip; on 2026-11-17
+          &hellip; The regression fits each change against the assay template. So the coefficient
+          is the T&rarr;G contrast, even though the genomic label reads G&gt;T.&rdquo;</p>
+          <footer>Mybot's reply to the question in the clip. The clip shows its search view; the
+          reply is from its chat interface over the same demo history.</footer>
+        </blockquote>
+        <div class="get">
+          <button class="cmd" data-copy="curl -fsSL https://raw.githubusercontent.com/jzhoulab/mybot/main/install.sh | sh"><code>curl -fsSL …/mybot/main/install.sh | sh</code><span>Copy</span></button>
+          <a class="repo" href="https://github.com/jzhoulab/mybot">github.com/jzhoulab/mybot</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="clip tool" id="writer" data-clip="writer" style="--c:var(--writer);--tint:var(--writer-tint)">
+    <div class="wrap two">
+      <div class="player" data-player="writer"></div>
+      <div class="text">
+        <p class="eyebrow">Grounded scientific writing</p>
+        <h2>Nebula Writer</h2>
+        <p>
+          A manuscript editor where an agent's proposed edits are anchored to exact passages
+          and reviewed one at a time. Export a review copy and your coauthors see native
+          Word tracked changes, with figures and citations intact.
+        </p>
+        <ol class="beats" data-beats="writer"></ol>
+        <div class="get">
+          <button class="cmd" data-copy="git clone https://github.com/jzthree/nebula-writer &amp;&amp; cd nebula-writer &amp;&amp; npm install &amp;&amp; npm run dev:all"><code>git clone …/nebula-writer</code><span>Copy</span></button>
+          <a class="repo" href="https://github.com/jzthree/nebula-writer">github.com/jzthree/nebula-writer</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="notes">
+    <div class="wrap cols">
+      <div>
+        <h3>What the clips show</h3>
+        <p>
+          Every clip is the actual tool, recorded on one public dataset: the saturation
+          mutagenesis reporter assay of the <i>SORT1</i> enhancer from Kircher et al. 2019
+          (<a href="https://doi.org/10.1038/s41467-019-11526-w">Nat Commun</a>, GSE126550),
+          asking what the assay says about the LDL-cholesterol variant rs12740374.
+          No screen is mocked up. Two things are staged: Mybot searches a small demo
+          history written from this analysis, not our lab's private sessions, and the job
+          waiting for a reply in the Hop clip is a script standing in for an agent.
+        </p>
+      </div>
+      <div>
+        <h3>Works with the agents you already run</h3>
+        <p>
+          All four tools are built for both people and agents, with Model Context Protocol
+          and command-line access, so they work with Claude Code, Codex, Gemini and other
+          agent CLIs on a laptop or a cluster.
+        </p>
+      </div>
+      <div id="contact">
+        <h3>Talk to us</h3>
+        <p>
+          Find Kathleen at board 52 for a live demo, or open an issue on any repository.
+          Bring a workflow where your group loses track of an agent's work.
+        </p>
+        <p class="links">
+          <a class="button" data-link="follow" target="_blank" rel="noopener" hidden></a>
+          <a class="button" data-link="signup" target="_blank" rel="noopener" hidden></a>
+          <a href="/psb-2027-nebula/nebula/poster.pdf">Poster PDF</a>
+          <a href="https://zhoulab.io">zhoulab.io</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">Zhou Lab · University of Chicago · All four tools are open source.</div>
+</footer>
+
+<!-- Booth mode (add ?booth to the address): one clip at a time, big tap targets, for narrating at the board. -->
+<div class="booth" id="booth" hidden>
+  <div class="booth-top">
+    <span class="pill">PSB 2027 · Board 52</span>
+    <strong>Open Lab Interfaces for Agentic Science</strong>
+    <button id="booth-auto" aria-pressed="true">Auto-advance on</button>
+  </div>
+  <div class="booth-stage">
+    <div class="booth-video" id="booth-video"></div>
+    <div class="booth-side">
+      <p class="eyebrow" id="booth-eyebrow"></p>
+      <h2 id="booth-name"></h2>
+      <ol class="beats" id="booth-beats"></ol>
+      <p class="booth-url">zhoulab.io/nebula</p>
+    </div>
+  </div>
+  <div class="booth-tabs" id="booth-tabs" role="tablist"></div>
+</div>
+
+<script src="/psb-2027-nebula/nebula/config.js"></script>
+<script src="/psb-2027-nebula/nebula/clips/clips.js"></script>
+<script src="/psb-2027-nebula/nebula/hub.js"></script>
+</body>
+</html>
