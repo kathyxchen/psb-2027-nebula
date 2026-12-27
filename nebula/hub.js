@@ -165,19 +165,61 @@
     });
   });
 
-  // Optional follow and sign-up links, at the top and again under "Talk to us".
-  // Each shows only when config.js names an address for it.
+  // Optional follow and sign-up links, at the top and again under "Talk to us", and a
+  // contact address under "Talk to us". Each shows only when config.js names an address for it.
+  var email = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(CONFIG.contactEmail || '') ? CONFIG.contactEmail : '';
   var LINKS = {
     follow: { url: CONFIG.followUrl, label: CONFIG.followLabel || 'Follow the lab' },
     signup: { url: CONFIG.signupUrl, label: CONFIG.signupLabel || 'Stay in touch' },
   };
-  document.querySelectorAll('[data-link]').forEach(function (a) {
+  // config.previewPlaceholders shows the follow button and the contact line before they
+  // have an address, for reviewing the layout: they are visible and go nowhere.
+  var placeholders = !!CONFIG.previewPlaceholders;
+  [].forEach.call(document.querySelectorAll('[data-link]'), function (a) {
     var link = LINKS[a.dataset.link];
-    if (!link || !/^https?:\/\//.test(link.url || '')) return;
-    a.href = link.url;
+    if (!link) return;
+    if (/^https?:\/\//.test(link.url || '')) a.href = link.url;
+    else if (placeholders && a.dataset.link === 'follow') { a.setAttribute('aria-disabled', 'true'); a.title = 'Link coming soon'; }
+    else return;
     a.textContent = link.label;
     a.hidden = false;
-    var row = a.closest('[data-links]');
-    if (row) row.hidden = false;
+  });
+  // The address is shown as text: a mail link alone does nothing on a phone with no mail app set up.
+  [].forEach.call(document.querySelectorAll('[data-email]'), function (p) {
+    if (!email && !placeholders) return;
+    var a = p.querySelector('a');
+    if (email) a.href = 'mailto:' + email;
+    a.textContent = email || 'address coming soon';
+    p.hidden = false;
+  });
+
+  // "Send this to myself": nobody installs from a phone at a poster. This opens the phone's
+  // share sheet (Mail, Messages, Notes, AirDrop), or a pre-filled email where there is none,
+  // with every install command and repository. The text is read from the page, so it cannot drift.
+  function sendText() {
+    var lines = ['Nebula: four open-source tools for labs that work with coding agents.',
+      'Zhou Lab, University of Chicago. PSB 2027, board 52.', ''];
+    [].forEach.call(document.querySelectorAll('section.tool'), function (s) {
+      var cmd = s.querySelector('[data-copy]'), repo = s.querySelector('a.repo');
+      lines.push(s.querySelector('h2').textContent.trim());
+      if (cmd) lines.push(cmd.dataset.copy);
+      if (repo) lines.push(repo.href);
+      lines.push('');
+    });
+    return lines.join('\n');
+  }
+  var pageUrl = CONFIG.shareUrl || location.href.split(/[?#]/)[0];
+  [].forEach.call(document.querySelectorAll('[data-send]'), function (b) {
+    b.addEventListener('click', function () {
+      var title = 'Nebula: open tools for labs that work with coding agents';
+      var text = sendText();
+      var mail = function () {
+        location.href = 'mailto:?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(text + 'Demos: ' + pageUrl + '\n');
+      };
+      if (navigator.share) {
+        navigator.share({ title: title, text: text, url: pageUrl })
+          .catch(function (e) { if (!e || e.name !== 'AbortError') mail(); });
+      } else mail();
+    });
   });
 })();

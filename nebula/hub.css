@@ -116,7 +116,11 @@ body.is-booth > header, body.is-booth > nav, body.is-booth > main, body.is-booth
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-.button[hidden], .actions[hidden] { display: none; }
+.button[hidden] { display: none; }
+button.button, .textlink { border: 0; font: inherit; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.actions .button { font-weight: 700; }
+.textlink { padding: 0; background: none; color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.answer .asked { font-size: 14.5px; font-weight: 600; color: var(--mute); margin: 0 0 8px; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; font-weight: 700; font-size: 15px; }
 .actions .button { padding: 11px 18px; }
 .button.mint { background: var(--mint); color: var(--petrol); }

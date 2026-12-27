@@ -5,7 +5,8 @@
 // that the booth iPad plays them with no network. Safari asks for video in byte
 // ranges, so stored videos are answered with proper 206 partial responses.
 
-const CACHE = 'nebula-booth-v1';
+// Raise this with `version` in config.js whenever the clips are rebuilt, so the iPad replaces its stored copies.
+const CACHE = 'nebula-booth-v2';
 const FILES = [
   './', 'index.html', 'hub.css', 'hub.js', 'config.js', 'clips/clips.js',
   'clips/overview.mp4', 'clips/notebook.mp4', 'clips/hop.mp4', 'clips/mybot.mp4', 'clips/writer.mp4',

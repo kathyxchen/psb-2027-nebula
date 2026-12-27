@@ -28,8 +28,9 @@
       Nebula is four open-source tools for research groups that work with coding agents.
       Each clip here is 15 seconds of the real tool, all on one public analysis.
     </p>
-    <p class="actions" data-links hidden>
-      <a class="button mint" data-link="follow" target="_blank" rel="noopener" hidden></a>
+    <p class="actions">
+      <button class="button mint" type="button" data-send>Send this to myself</button>
+      <a class="button ghost" data-link="follow" target="_blank" rel="noopener" hidden></a>
       <a class="button ghost" data-link="signup" target="_blank" rel="noopener" hidden></a>
     </p>
   </div>
@@ -51,18 +52,21 @@
     <div class="wrap two">
       <div class="player" data-player="overview"></div>
       <div class="text">
-        <p class="eyebrow">The Nebula ecosystem</p>
-        <h2>One connected environment for people and agents</h2>
+        <p class="eyebrow">One real question, four tools</p>
+        <h2>Our figure says &minus;2.92. The paper says +2.92. Did the agent flip a sign?</h2>
         <p>
-          Parallel exploration only compounds into discovery when scientists, labmates and
-          agents can inspect, steer and build on the same work. Each tool covers one place
-          where that happens. Use one, or all four.
+          We re-plotted a published reporter assay of the <i>SORT1</i> enhancer with a coding
+          agent. At rs12740374, the LDL-cholesterol variant, the deposited coefficient is
+          negative where the paper reports an increase. Nothing was flipped: the assay
+          construct carries T at that site, so the sign is consistent with a T-to-G contrast.
+          Each tool is one place a lab catches a question like this and keeps the answer.
+          Use one, or all four.
         </p>
         <ol class="ladder">
-          <li style="--c:var(--notebook)"><a href="#notebook"><b>Nebula Notebook</b><span>you and one agent, in one notebook</span></a></li>
-          <li style="--c:var(--hop)"><a href="#hop"><b>Hop</b><span>you and many agents, across a study</span></a></li>
-          <li style="--c:var(--mybot)"><a href="#mybot"><b>Mybot</b><span>labmates and months of past decisions</span></a></li>
-          <li style="--c:var(--writer)"><a href="#writer"><b>Nebula Writer</b><span>coauthors and the manuscript</span></a></li>
+          <li style="--c:var(--notebook)"><a href="#notebook"><b>Nebula Notebook</b><span>the cells behind the figure, edited by you and your agent</span></a></li>
+          <li style="--c:var(--hop)"><a href="#hop"><b>Hop</b><span>the rerun that stops to ask which library to report</span></a></li>
+          <li style="--c:var(--mybot)"><a href="#mybot"><b>Mybot</b><span>ask why later, and get the session where it was settled</span></a></li>
+          <li style="--c:var(--writer)"><a href="#writer"><b>Nebula Writer</b><span>the caption fix, sent as Word tracked changes</span></a></li>
         </ol>
       </div>
     </div>
@@ -119,8 +123,8 @@
           searchable memory. Ask why a decision was made and get an answer that cites the
           session it came from. Labmates' bots can ask yours, within limits you set.
         </p>
-        <ol class="beats" data-beats="mybot"></ol>
         <blockquote class="answer">
+          <p class="asked">Asked: &ldquo;Why is the rs12740374 coefficient negative in our SORT1 figure?&rdquo;</p>
           <p>&ldquo;Nothing was flipped. The sign comes from which allele the assay uses as its
           baseline. This was settled in the Claude session claude:734209c1&hellip; on 2026-11-17
           &hellip; The regression fits each change against the assay template. So the coefficient
@@ -128,6 +132,7 @@
           <footer>Mybot's reply to the question in the clip. The clip shows its search view; the
           reply is from its chat interface over the same demo history.</footer>
         </blockquote>
+        <ol class="beats" data-beats="mybot"></ol>
         <div class="get">
           <button class="cmd" data-copy="curl -fsSL https://raw.githubusercontent.com/jzhoulab/mybot/main/install.sh | sh"><code>curl -fsSL …/mybot/main/install.sh | sh</code><span>Copy</span></button>
           <a class="repo" href="https://github.com/jzhoulab/mybot">github.com/jzhoulab/mybot</a>
@@ -184,9 +189,11 @@
           Find Kathleen at board 52 for a live demo, or open an issue on any repository.
           Bring a workflow where your group loses track of an agent's work.
         </p>
+        <p data-email hidden>Or email us: <a></a></p>
         <p class="links">
           <a class="button" data-link="follow" target="_blank" rel="noopener" hidden></a>
           <a class="button" data-link="signup" target="_blank" rel="noopener" hidden></a>
+          <button class="textlink" type="button" data-send>Send this to myself</button>
           <a href="/psb-2027-nebula/nebula/poster.pdf">Poster PDF</a>
           <a href="https://zhoulab.io">zhoulab.io</a>
         </p>
