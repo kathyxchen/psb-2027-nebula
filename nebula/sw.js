@@ -1,22 +1,20 @@
 // Offline copy for booth mode only (hub.js registers this when the address has ?booth).
-// Visitors' phones never install it.
-//
-// On first load with a connection it stores the page and all five clips. After
-// that the booth iPad plays them with no network. Safari asks for video in byte
-// ranges, so stored videos are answered with proper 206 partial responses.
+// Visitors' phones never install it, and hub.js unregisters any leftover booth worker on
+// the regular visitor view so testing ?booth never leaves stale cached videos behind.
 
-// Raise this with `version` in config.js whenever the clips are rebuilt, so the iPad replaces its stored copies.
-const CACHE = 'nebula-booth-v2';
+const VERSION = '11';
+const CACHE = 'nebula-booth-v' + VERSION;
+const V = '?v=' + VERSION;
 const FILES = [
-  './', 'index.html', 'hub.css', 'hub.js', 'config.js', 'clips/clips.js',
-  'clips/overview.mp4', 'clips/notebook.mp4', 'clips/hop.mp4', 'clips/mybot.mp4', 'clips/writer.mp4',
-  'clips/overview.jpg', 'clips/notebook.jpg', 'clips/hop.jpg', 'clips/mybot.jpg', 'clips/writer.jpg',
+  './', 'index.html', 'hub.css' + V, 'hub.js' + V, 'config.js' + V, 'clips/clips.js' + V,
+  'films/hop-film.mp4' + V, 'films/hop-film.jpg' + V,
+  'clips/hop.mp4' + V, 'clips/notebook.mp4' + V, 'clips/mybot.mp4' + V, 'clips/writer.mp4' + V,
+  'clips/hop.jpg' + V, 'clips/notebook.jpg' + V, 'clips/mybot.jpg' + V, 'clips/writer.jpg' + V,
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      // One missing clip should not stop the rest from being stored.
       .then((cache) => Promise.all(FILES.map((f) => cache.add(f).catch(() => null))))
       .then(() => self.skipWaiting()),
   );
@@ -56,7 +54,6 @@ self.addEventListener('fetch', (event) => {
     const cache = await caches.open(CACHE);
     const isVideo = /\.mp4(\?|$)/.test(request.url);
     if (!isVideo) {
-      // Page, script and images: use the network when there is one, so edits show up.
       try {
         const fresh = await fetch(request);
         if (fresh.ok) cache.put(request, fresh.clone());
@@ -65,9 +62,22 @@ self.addEventListener('fetch', (event) => {
         return (await cache.match(request, { ignoreSearch: true })) || Response.error();
       }
     }
-    // Video: the stored copy first, whole or as the byte range asked for.
-    const stored = await cache.match(request.url, { ignoreSearch: true });
-    if (stored) return partial(request, stored);
-    return fetch(request);
+    // Video: match the exact versioned URL (?v=...) first so bumped versions always fetch fresh!
+    const exact = await cache.match(request.url);
+    if (exact) return partial(request, exact);
+    try {
+      // Fetch full file once to store in cache for offline byte-range playback if online.
+      const cleanReq = new Request(request.url, { method: 'GET' });
+      const fresh = await fetch(cleanReq);
+      if (fresh.ok && fresh.status === 200) {
+        await cache.put(request.url, fresh.clone());
+        return partial(request, fresh);
+      }
+      return fetch(request);
+    } catch {
+      const fallback = await cache.match(request.url, { ignoreSearch: true });
+      if (fallback) return partial(request, fallback);
+      return Response.error();
+    }
   })());
 });

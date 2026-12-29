@@ -3,16 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Nebula: Open Lab Interfaces for Agentic Science</title>
-  <meta name="description" content="Four open-source tools for research groups that work with coding agents: Nebula Notebook, Hop, Mybot and Nebula Writer. Short demos from the Zhou Lab poster at PSB 2027.">
+  <title>Nebula &amp; Hop: Open Lab Interfaces for Agentic Science</title>
+  <meta name="description" content="Put Claude Code, Codex, and Antigravity on one lab team: Hop, Nebula Notebook, Mybot, and Nebula Writer. Open-source tools from the Zhou Lab poster at PSB 2027.">
   <meta name="theme-color" content="#06171C">
-  <meta property="og:title" content="Nebula: Open Lab Interfaces for Agentic Science">
-  <meta property="og:description" content="Four open-source tools for research groups that work with coding agents. 15-second demos of each.">
-  <meta property="og:image" content="clips/overview.jpg">
+  <meta property="og:title" content="Open Lab Interfaces for Agentic Science · Zhou Lab">
+  <meta property="og:description" content="74 AI agents, 600 messages in 2.5 hours. Open-source interfaces for research groups working with Claude Code, Codex, and Antigravity.">
+  <!-- Link previews need an absolute image address; this is where GitHub Pages serves the file. -->
+  <meta property="og:image" content="https://kathyxchen.github.io/psb-2027-nebula/nebula/card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Open Lab Interfaces for Agentic Science: Hop, Nebula Notebook, Mybot, and Nebula Writer.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zhou Lab, University of Chicago">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Nebula">
-  <link rel="stylesheet" href="hub.css">
+  <link rel="stylesheet" href="hub.css?v=11">
 </head>
 <body>
 
@@ -25,8 +32,8 @@
     <h1>Open Lab Interfaces for Agentic Science</h1>
     <p class="authors">Kathleen Chen · Jian Zhou <span>Zhou Lab, University of Chicago</span></p>
     <p class="lede">
-      Nebula is four open-source tools for research groups that work with coding agents.
-      Each clip here is 15 seconds of the real tool, all on one public analysis.
+      Hop puts Claude Code, Codex, and Antigravity on one lab team&mdash;paired with Nebula
+      interfaces for shared live notebooks, searchable lab memory, and manuscript review.
     </p>
     <p class="actions">
       <button class="button mint" type="button" data-send>Send this to myself</button>
@@ -36,11 +43,11 @@
   </div>
 </header>
 
-<nav class="jump" aria-label="Tools">
+<nav class="jump" aria-label="Page sections">
   <div class="wrap">
-    <a href="#overview" data-clip="overview">Overview</a>
-    <a href="#notebook" data-clip="notebook">Notebook</a>
+    <a href="#films" data-clip="films">Film</a>
     <a href="#hop" data-clip="hop">Hop</a>
+    <a href="#notebook" data-clip="notebook">Notebook</a>
     <a href="#mybot" data-clip="mybot">Mybot</a>
     <a href="#writer" data-clip="writer">Writer</a>
   </div>
@@ -48,46 +55,30 @@
 
 <main>
 
-  <section class="clip overview" id="overview" data-clip="overview">
-    <div class="wrap two">
-      <div class="player" data-player="overview"></div>
+  <section class="clip films" id="films" data-clip="films">
+    <div class="wrap two films-grid">
+      <div class="film-stage">
+        <div class="player vertical" data-film-player></div>
+      </div>
       <div class="text">
-        <p class="eyebrow">One real question, four tools</p>
-        <h2>Our figure says &minus;2.92. The paper says +2.92. Did the agent flip a sign?</h2>
+        <p class="eyebrow">Real lab traffic · One Saturday evening</p>
+        <h2>74 AI agents. 600 messages in 2&frac12; hours.</h2>
         <p>
-          We re-plotted a published reporter assay of the <i>SORT1</i> enhancer with a coding
-          agent. At rs12740374, the LDL-cholesterol variant, the deposited coefficient is
-          negative where the paper reports an increase. Nothing was flipped: the assay
-          construct carries T at that site, so the sign is consistent with a T-to-G contrast.
-          Each tool is one place a lab catches a question like this and keeps the answer.
-          Use one, or all four.
+          Usually Claude Code, Codex, and Antigravity run in isolated terminals and can&rsquo;t
+          talk to each other. During one Saturday evening of chromatin-modeling work in our lab,
+          74 running agents exchanged 600 messages&mdash;324 of them crossing between agents from
+          different companies. They set their own check-back reminders when cluster runs finished,
+          checked each other&rsquo;s figures, and left results ready to inspect from a phone.
+        </p>
+        <p class="traffic-note" data-evening-note>
+          Logged across active Zhou Lab Hop sessions on Saturday, December 26, 2026 (74 agents, 600 messages in 2 h 27 min, 324 cross-company).
         </p>
         <ol class="ladder">
-          <li style="--c:var(--notebook)"><a href="#notebook"><b>Nebula Notebook</b><span>the cells behind the figure, edited by you and your agent</span></a></li>
-          <li style="--c:var(--hop)"><a href="#hop"><b>Hop</b><span>the rerun that stops to ask which library to report</span></a></li>
-          <li style="--c:var(--mybot)"><a href="#mybot"><b>Mybot</b><span>ask why later, and get the session where it was settled</span></a></li>
-          <li style="--c:var(--writer)"><a href="#writer"><b>Nebula Writer</b><span>the caption fix, sent as Word tracked changes</span></a></li>
+          <li style="--c:var(--hop)"><a href="#hop"><b>Hop</b><span>put Claude, Codex, and Antigravity on one team; check in from your phone</span></a></li>
+          <li style="--c:var(--notebook)"><a href="#notebook"><b>Nebula Notebook</b><span>compare measured fibers and model predictions side by side with an agent</span></a></li>
+          <li style="--c:var(--mybot)"><a href="#mybot"><b>Mybot</b><span>ask why an analysis choice was made, grounded in the session where it happened</span></a></li>
+          <li style="--c:var(--writer)"><a href="#writer"><b>Nebula Writer</b><span>review passage-anchored edits and export native Word tracked changes</span></a></li>
         </ol>
-      </div>
-    </div>
-  </section>
-
-  <section class="clip tool" id="notebook" data-clip="notebook" style="--c:var(--notebook);--tint:var(--notebook-tint)">
-    <div class="wrap two">
-      <div class="player" data-player="notebook"></div>
-      <div class="text">
-        <p class="eyebrow">Shared code workspaces</p>
-        <h2>Nebula Notebook</h2>
-        <p>
-          A Jupyter-compatible notebook where you and a coding agent edit and run the same
-          live cells, on your laptop or on a SLURM cluster. Neither overwrites the other, and
-          every edit stays in an undoable history.
-        </p>
-        <ol class="beats" data-beats="notebook"></ol>
-        <div class="get">
-          <button class="cmd" data-copy="npx nebula-notebook"><code>npx nebula-notebook</code><span>Copy</span></button>
-          <a class="repo" href="https://github.com/jzhoulab/nebula-notebook">github.com/jzhoulab/nebula-notebook</a>
-        </div>
       </div>
     </div>
   </section>
@@ -99,14 +90,42 @@
         <p class="eyebrow">Coordinated agent teams</p>
         <h2>Hop</h2>
         <p>
-          Persistent terminal sessions for people and agents. Start work on a lab machine,
-          check on every running session from a browser or your phone, and reply to the one
-          that needs you.
+          Persistent sessions that put Claude Code, Codex, and Antigravity on one team across
+          your Mac and cluster. Agents wake on check-back reminders when a GPU or SLURM job
+          finishes, coordinate paired variant perturbations (like CTCF <code>CC&gt;TT</code>
+          2D co-accessibility and FiberHMM footprint maps) into Views, and ping your phone only
+          when a decision needs you.
         </p>
+        <p class="proof-kicker">18-second workflow walkthrough</p>
         <ol class="beats" data-beats="hop"></ol>
         <div class="get">
-          <button class="cmd" data-copy="npm install -g hop2"><code>npm install -g hop2</code><span>Copy</span></button>
+          <button class="cmd" type="button" data-copy="npm install -g hop2"><code>npm install -g hop2</code><span>Copy</span></button>
+          <p class="needs">macOS or Linux. Needs Node 20 or newer.</p>
           <a class="repo" href="https://github.com/jzthree/hop">github.com/jzthree/hop</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="clip tool" id="notebook" data-clip="notebook" style="--c:var(--notebook);--tint:var(--notebook-tint)">
+    <div class="wrap two">
+      <div class="player" data-player="notebook"></div>
+      <div class="text">
+        <p class="eyebrow">Shared code workspaces</p>
+        <h2>Nebula Notebook</h2>
+        <p>
+          A Jupyter-compatible notebook where you and your agents edit and run the same live
+          cells, on a laptop or SLURM cluster&mdash;inspecting 500 single-molecule fibers at the
+          <i>KIF11</i> promoter in one cell while your agent clusters open and nucleosome-phased
+          TSS subpopulations in the next. Neither overwrites the other, and every edit stays in
+          an attributed, undoable history.
+        </p>
+        <p class="proof-kicker">18-second workflow walkthrough</p>
+        <ol class="beats" data-beats="notebook"></ol>
+        <div class="get">
+          <button class="cmd" type="button" data-copy="npx nebula-notebook"><code>npx nebula-notebook</code><span>Copy</span></button>
+          <p class="needs">Needs Node 20 or newer.</p>
+          <a class="repo" href="https://github.com/jzhoulab/nebula-notebook">github.com/jzhoulab/nebula-notebook</a>
         </div>
       </div>
     </div>
@@ -119,22 +138,21 @@
         <p class="eyebrow">Collective lab memory</p>
         <h2>Mybot</h2>
         <p>
-          Indexes the Claude Code and Codex sessions already on your machine into a local,
-          searchable memory. Ask why a decision was made and get an answer that cites the
-          session it came from. Labmates' bots can ask yours, within limits you set.
+          Indexes the Claude Code, Codex, and Antigravity sessions on your machine into local,
+          searchable memory. Ask why a modeling parameter or resolution was chosen&mdash;or let a
+          labmate&rsquo;s bot query yours within project scopes you set&mdash;and get an answer
+          that cites and opens the exact session logs behind it.
         </p>
         <blockquote class="answer">
-          <p class="asked">Asked: &ldquo;Why is the rs12740374 coefficient negative in our SORT1 figure?&rdquo;</p>
-          <p>&ldquo;Nothing was flipped. The sign comes from which allele the assay uses as its
-          baseline. This was settled in the Claude session claude:734209c1&hellip; on 2026-11-17
-          &hellip; The regression fits each change against the assay template. So the coefficient
-          is the T&rarr;G contrast, even though the genomic label reads G&gt;T.&rdquo;</p>
-          <footer>Mybot's reply to the question in the clip. The clip shows its search view; the
-          reply is from its chat interface over the same demo history.</footer>
+          <p class="asked">Asked a labmate&rsquo;s Mybot: &ldquo;Why do our Mola co-accessibility maps sample 500 molecules at 20-bp bins instead of 100?&rdquo;</p>
+          <p>&ldquo;At <i>n</i> = 100 fibers, off-diagonal 20-bp correlations had &plusmn;0.11 sampling noise that blurred nucleosome stripes. At <i>n</i> = 500, replicate <i>r</i> = 0.97 while resolving 20-bp TF footprints.&rdquo;</p>
+          <footer>Grounded in <code>antigravity:coacc-bench</code> (Nov 12) and <code>claude:bin-resolution</code> (Nov 14)&mdash;click any citation to inspect the verbatim benchmark log.</footer>
         </blockquote>
+        <p class="proof-kicker">18-second workflow walkthrough</p>
         <ol class="beats" data-beats="mybot"></ol>
         <div class="get">
-          <button class="cmd" data-copy="curl -fsSL https://raw.githubusercontent.com/jzhoulab/mybot/main/install.sh | sh"><code>curl -fsSL …/mybot/main/install.sh | sh</code><span>Copy</span></button>
+          <button class="cmd" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/jzhoulab/mybot/main/install.sh | sh"><code>curl -fsSL …/mybot/main/install.sh | sh</code><span>Copy</span></button>
+          <p class="needs">macOS or Linux. Needs git, Python 3.11 or newer, and Claude Code or Codex.</p>
           <a class="repo" href="https://github.com/jzhoulab/mybot">github.com/jzhoulab/mybot</a>
         </div>
       </div>
@@ -148,13 +166,15 @@
         <p class="eyebrow">Grounded scientific writing</p>
         <h2>Nebula Writer</h2>
         <p>
-          A manuscript editor where an agent's proposed edits are anchored to exact passages
-          and reviewed one at a time. Export a review copy and your coauthors see native
-          Word tracked changes, with figures and citations intact.
+          A manuscript editor where an agent&rsquo;s proposed revisions anchor to exact clauses
+          with rationale and are reviewed one passage at a time. Export a review copy and
+          coauthors open native Microsoft Word tracked changes, with figures and citations intact.
         </p>
+        <p class="proof-kicker">18-second workflow walkthrough</p>
         <ol class="beats" data-beats="writer"></ol>
         <div class="get">
-          <button class="cmd" data-copy="git clone https://github.com/jzthree/nebula-writer &amp;&amp; cd nebula-writer &amp;&amp; npm install &amp;&amp; npm run dev:all"><code>git clone …/nebula-writer</code><span>Copy</span></button>
+          <button class="cmd" type="button" data-copy="git clone https://github.com/jzthree/nebula-writer &amp;&amp; cd nebula-writer &amp;&amp; npm install &amp;&amp; npm run dev:all"><code>git clone …/nebula-writer</code><span>Copy</span></button>
+          <p class="needs">Needs git and Node 22 or newer.</p>
           <a class="repo" href="https://github.com/jzthree/nebula-writer">github.com/jzthree/nebula-writer</a>
         </div>
       </div>
@@ -164,30 +184,30 @@
   <section class="notes">
     <div class="wrap cols">
       <div>
-        <h3>What the clips show</h3>
+        <h3>What the film &amp; clips show</h3>
         <p>
-          Every clip is the actual tool, recorded on one public dataset: the saturation
-          mutagenesis reporter assay of the <i>SORT1</i> enhancer from Kircher et al. 2019
-          (<a href="https://doi.org/10.1038/s41467-019-11526-w">Nat Commun</a>, GSE126550),
-          asking what the assay says about the LDL-cholesterol variant rs12740374.
-          No screen is mocked up. Two things are staged: Mybot searches a small demo
-          history written from this analysis, not our lab's private sessions, and the job
-          waiting for a reply in the Hop clip is a script standing in for an agent.
+          The opening film introduces all four interfaces across one Saturday evening of
+          single-molecule chromatin modeling (<a href="https://mola.zhoulab.io">Mola</a>;
+          74 running agents, 600 messages in 2 h 27 min on Dec 26, 2026). The four 18-second
+          walkthroughs below go deeper into distinct steps of the study: paired CTCF variant
+          perturbation in Hop, <i>KIF11</i> promoter state clustering in Nebula Notebook,
+          500-fiber co-accessibility benchmarking in Mybot, and Results claim grounding with
+          Word tracked-change export in Nebula Writer.
         </p>
       </div>
       <div>
         <h3>Works with the agents you already run</h3>
         <p>
-          All four tools are built for both people and agents, with Model Context Protocol
-          and command-line access, so they work with Claude Code, Codex, Gemini and other
-          agent CLIs on a laptop or a cluster.
+          Built for scientists and agents alike, with Model Context Protocol and command-line
+          interfaces that work across Claude Code, Codex, Antigravity, and other agent CLIs on
+          a laptop or SLURM cluster. Use Hop on its own, or run all four tools together.
         </p>
       </div>
       <div id="contact">
         <h3>Talk to us</h3>
         <p>
-          Find Kathleen at board 52 for a live demo, or open an issue on any repository.
-          Bring a workflow where your group loses track of an agent's work.
+          Find Kathleen or Jian at board 52 for a live demo, or open an issue on any repository.
+          Bring a workflow where your group loses track of an agent&rsquo;s work.
         </p>
         <p data-email hidden>Or email us: <a></a></p>
         <p class="links">
@@ -204,15 +224,16 @@
 </main>
 
 <footer>
-  <div class="wrap">Zhou Lab · University of Chicago · All four tools are open source.</div>
+  <div class="wrap">Zhou Lab · University of Chicago · Free &amp; open source (Orca · Sei · Puffin · Mola · Hop · Nebula).</div>
 </footer>
 
-<!-- Booth mode (add ?booth to the address): one clip at a time, big tap targets, for narrating at the board. -->
+<!-- Booth mode (add ?booth to the address): one film or clip at a time, big tap targets, for narrating at the board. -->
 <div class="booth" id="booth" hidden>
   <div class="booth-top">
     <span class="pill">PSB 2027 · Board 52</span>
     <strong>Open Lab Interfaces for Agentic Science</strong>
-    <button id="booth-auto" aria-pressed="true">Auto-advance on</button>
+    <button type="button" id="booth-sound" hidden aria-pressed="false">Music off</button>
+    <button type="button" id="booth-auto" aria-pressed="true">Auto-advance on</button>
   </div>
   <div class="booth-stage">
     <div class="booth-video" id="booth-video"></div>
@@ -223,11 +244,11 @@
       <p class="booth-url">zhoulab.io/nebula</p>
     </div>
   </div>
-  <div class="booth-tabs" id="booth-tabs" role="tablist"></div>
+  <div class="booth-tabs" id="booth-tabs" role="tablist" aria-label="Booth demos"></div>
 </div>
 
-<script src="config.js"></script>
-<script src="clips/clips.js"></script>
-<script src="hub.js"></script>
+<script src="config.js?v=11"></script>
+<script src="clips/clips.js?v=11"></script>
+<script src="hub.js?v=11"></script>
 </body>
 </html>
