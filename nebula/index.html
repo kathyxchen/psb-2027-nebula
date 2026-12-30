@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Nebula &amp; Hop: Open Lab Interfaces for Agentic Science</title>
-  <meta name="description" content="Put Claude Code, Codex, and Antigravity on one lab team: Hop, Nebula Notebook, Mybot, and Nebula Writer. Open-source tools from the Zhou Lab poster at PSB 2027.">
+  <meta name="description" content="Put Claude Code, Codex, and Antigravity on one lab team: Hop, Nebula Notebook, mybot, and Nebula Writer. Open-source tools from the Zhou Lab poster at PSB 2027.">
   <meta name="theme-color" content="#06171C">
   <meta property="og:title" content="Open Lab Interfaces for Agentic Science · Zhou Lab">
   <meta property="og:description" content="74 AI agents, 600 messages in 2.5 hours. Open-source interfaces for research groups working with Claude Code, Codex, and Antigravity.">
@@ -12,14 +12,14 @@
   <meta property="og:image" content="https://kathyxchen.github.io/psb-2027-nebula/nebula/card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Open Lab Interfaces for Agentic Science: Hop, Nebula Notebook, Mybot, and Nebula Writer.">
+  <meta property="og:image:alt" content="Open Lab Interfaces for Agentic Science: Hop, Nebula Notebook, mybot, and Nebula Writer.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Zhou Lab, University of Chicago">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Nebula">
-  <link rel="stylesheet" href="hub.css?v=11">
+  <link rel="stylesheet" href="hub.css?v=14">
 </head>
 <body>
 
@@ -30,16 +30,46 @@
       <span class="when">Poster session Tue Jan 5, 1:30–2:15 PM · Salon 1</span>
     </p>
     <h1>Open Lab Interfaces for Agentic Science</h1>
-    <p class="authors">Kathleen Chen · Jian Zhou <span>Zhou Lab, University of Chicago</span></p>
+    <p class="authors">Kathy Chen · Jian Zhou <span>Zhou Lab, University of Chicago</span></p>
     <p class="lede">
       Hop puts Claude Code, Codex, and Antigravity on one lab team&mdash;paired with Nebula
       interfaces for shared live notebooks, searchable lab memory, and manuscript review.
     </p>
     <p class="actions">
-      <button class="button mint" type="button" data-send>Send this to myself</button>
+      <button class="button mint" type="button" data-signup-toggle aria-expanded="false" aria-controls="hero-signup-wrap" hidden>Get release updates</button>
       <a class="button ghost" data-link="follow" target="_blank" rel="noopener" hidden></a>
-      <a class="button ghost" data-link="signup" target="_blank" rel="noopener" hidden></a>
+      <a class="button mint" data-link="signup" target="_blank" rel="noopener" hidden></a>
     </p>
+    <div class="signup-drawer" id="hero-signup-wrap" hidden>
+      <form class="signup-form signup-form--dark" data-signup-form aria-labelledby="hero-email-label" method="POST" novalidate>
+        <label class="signup-label" id="hero-email-label" for="hero-email">Email for tool release updates <span class="req" aria-hidden="true">*</span></label>
+        <div class="signup-row">
+          <input
+            type="email"
+            id="hero-email"
+            name="email"
+            placeholder="you@university.edu"
+            required
+            autocomplete="email"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="send"
+            aria-invalid="false"
+            data-error="hero-email-error"
+          >
+          <div id="hero-email-error" class="signup-error">
+            <span role="img" aria-label="Error">&#9888;</span> Enter a valid email address (for example, you@university.edu).
+          </div>
+          <button class="button mint" type="submit">Notify me</button>
+        </div>
+        <div class="visually-hidden" aria-hidden="true">
+          <label for="hero-hp">Leave this field empty</label>
+          <input type="text" id="hero-hp" name="website_hp" tabindex="-1" autocomplete="off">
+        </div>
+        <p class="signup-status" role="status" hidden></p>
+      </form>
+    </div>
   </div>
 </header>
 
@@ -48,7 +78,7 @@
     <a href="#films" data-clip="films">Film</a>
     <a href="#hop" data-clip="hop">Hop</a>
     <a href="#notebook" data-clip="notebook">Notebook</a>
-    <a href="#mybot" data-clip="mybot">Mybot</a>
+    <a href="#mybot" data-clip="mybot">mybot</a>
     <a href="#writer" data-clip="writer">Writer</a>
   </div>
 </nav>
@@ -76,7 +106,7 @@
         <ol class="ladder">
           <li style="--c:var(--hop)"><a href="#hop"><b>Hop</b><span>put Claude, Codex, and Antigravity on one team; check in from your phone</span></a></li>
           <li style="--c:var(--notebook)"><a href="#notebook"><b>Nebula Notebook</b><span>compare measured fibers and model predictions side by side with an agent</span></a></li>
-          <li style="--c:var(--mybot)"><a href="#mybot"><b>Mybot</b><span>ask why an analysis choice was made, grounded in the session where it happened</span></a></li>
+          <li style="--c:var(--mybot)"><a href="#mybot"><b>mybot</b><span>ask why an analysis choice was made, grounded in the session where it happened</span></a></li>
           <li style="--c:var(--writer)"><a href="#writer"><b>Nebula Writer</b><span>review passage-anchored edits and export native Word tracked changes</span></a></li>
         </ol>
       </div>
@@ -136,7 +166,7 @@
       <div class="player" data-player="mybot"></div>
       <div class="text">
         <p class="eyebrow">Collective lab memory</p>
-        <h2>Mybot</h2>
+        <h2>mybot</h2>
         <p>
           Indexes the Claude Code, Codex, and Antigravity sessions on your machine into local,
           searchable memory. Ask why a modeling parameter or resolution was chosen&mdash;or let a
@@ -144,7 +174,7 @@
           that cites and opens the exact session logs behind it.
         </p>
         <blockquote class="answer">
-          <p class="asked">Asked a labmate&rsquo;s Mybot: &ldquo;Why do our Mola co-accessibility maps sample 500 molecules at 20-bp bins instead of 100?&rdquo;</p>
+          <p class="asked">Asked a labmate&rsquo;s mybot: &ldquo;Why do our Mola co-accessibility maps sample 500 molecules at 20-bp bins instead of 100?&rdquo;</p>
           <p>&ldquo;At <i>n</i> = 100 fibers, off-diagonal 20-bp correlations had &plusmn;0.11 sampling noise that blurred nucleosome stripes. At <i>n</i> = 500, replicate <i>r</i> = 0.97 while resolving 20-bp TF footprints.&rdquo;</p>
           <footer>Grounded in <code>antigravity:coacc-bench</code> (Nov 12) and <code>claude:bin-resolution</code> (Nov 14)&mdash;click any citation to inspect the verbatim benchmark log.</footer>
         </blockquote>
@@ -184,18 +214,6 @@
   <section class="notes">
     <div class="wrap cols">
       <div>
-        <h3>What the film &amp; clips show</h3>
-        <p>
-          The opening film introduces all four interfaces across one Saturday evening of
-          single-molecule chromatin modeling (<a href="https://mola.zhoulab.io">Mola</a>;
-          74 running agents, 600 messages in 2 h 27 min on Dec 26, 2026). The four 18-second
-          walkthroughs below go deeper into distinct steps of the study: paired CTCF variant
-          perturbation in Hop, <i>KIF11</i> promoter state clustering in Nebula Notebook,
-          500-fiber co-accessibility benchmarking in Mybot, and Results claim grounding with
-          Word tracked-change export in Nebula Writer.
-        </p>
-      </div>
-      <div>
         <h3>Works with the agents you already run</h3>
         <p>
           Built for scientists and agents alike, with Model Context Protocol and command-line
@@ -206,14 +224,41 @@
       <div id="contact">
         <h3>Talk to us</h3>
         <p>
-          Find Kathleen or Jian at board 52 for a live demo, or open an issue on any repository.
+          Find Kathy or Jian at board 52 for a live demo, or open an issue on any repository.
           Bring a workflow where your group loses track of an agent&rsquo;s work.
         </p>
+        <form class="signup-form signup-form--light" id="updates" data-signup-form aria-labelledby="footer-email-label" method="POST" novalidate hidden>
+          <label class="signup-label" id="footer-email-label" for="footer-email">Get release updates by email <span class="req" aria-hidden="true">*</span></label>
+          <div class="signup-row">
+            <input
+              type="email"
+              id="footer-email"
+              name="email"
+              placeholder="you@university.edu"
+              required
+              autocomplete="email"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="send"
+              aria-invalid="false"
+              data-error="footer-email-error"
+            >
+            <div id="footer-email-error" class="signup-error">
+              <span role="img" aria-label="Error">&#9888;</span> Enter a valid email address (for example, you@university.edu).
+            </div>
+            <button class="button" type="submit">Notify me</button>
+          </div>
+          <div class="visually-hidden" aria-hidden="true">
+            <label for="footer-hp">Leave this field empty</label>
+            <input type="text" id="footer-hp" name="website_hp" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="signup-status" role="status" hidden></p>
+        </form>
         <p data-email hidden>Or email us: <a></a></p>
         <p class="links">
           <a class="button" data-link="follow" target="_blank" rel="noopener" hidden></a>
           <a class="button" data-link="signup" target="_blank" rel="noopener" hidden></a>
-          <button class="textlink" type="button" data-send>Send this to myself</button>
           <a href="poster.pdf">Poster PDF</a>
           <a href="https://zhoulab.io">zhoulab.io</a>
         </p>
@@ -247,8 +292,8 @@
   <div class="booth-tabs" id="booth-tabs" role="tablist" aria-label="Booth demos"></div>
 </div>
 
-<script src="config.js?v=11"></script>
-<script src="clips/clips.js?v=11"></script>
-<script src="hub.js?v=11"></script>
+<script src="config.js?v=14"></script>
+<script src="clips/clips.js?v=14"></script>
+<script src="hub.js?v=14"></script>
 </body>
 </html>

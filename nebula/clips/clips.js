@@ -54,11 +54,11 @@ window.NEBULA_CLIPS = {
   },
   "mybot": {
     "ready": true,
-    "name": "Mybot",
+    "name": "mybot",
     "accent": "#8A5A2B",
     "title": "Scoped labmate & project memory",
     "captions": [
-      "Ask a labmate’s scoped Mybot why a modeling parameter was chosen.",
+      "Ask a labmate’s scoped mybot why a modeling parameter was chosen.",
       "Get a synthesized answer citing the exact benchmark sessions.",
       "Open any citation to inspect the verbatim command log."
     ],

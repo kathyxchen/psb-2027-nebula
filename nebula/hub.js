@@ -21,7 +21,7 @@
       captions: [
         'Hop: 74 Claude, Codex, and Antigravity agents on one team (600 messages in 2\u00bd hours).',
         'Nebula Notebook: you run a cell; ask your agent and it writes & runs the next one.',
-        'Mybot: ask in plain English; it searches past sessions and cites the exact source.',
+        'mybot: ask in plain English; it searches past sessions and cites the exact source.',
         'Nebula Writer: ask for an edit; accept inline or export native Word tracked changes.'
       ],
       marks: [[0, 30], [30, 37], [37, 43.7], [43.7, 56.2]]
@@ -463,9 +463,11 @@
   // Optional follow and sign-up links, at the top and again under "Talk to us", and a
   // contact address under "Talk to us". Each shows only when config.js names an address for it.
   var email = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(CONFIG.contactEmail || '') ? CONFIG.contactEmail : '';
+  var hasInlineSignup = /^https?:\/\//.test(CONFIG.signupFormAction || '') ||
+    (!!CONFIG.signupPreview && (!/(^|\.)github\.io$|(^|\.)zhoulab\.io$/.test(location.hostname) || location.hostname === 'kat.zhoulab.io'));
   var LINKS = {
     follow: { url: CONFIG.followUrl, label: CONFIG.followLabel || 'Follow the lab' },
-    signup: { url: CONFIG.signupUrl, label: CONFIG.signupLabel || 'Stay in touch' },
+    signup: { url: hasInlineSignup ? '' : CONFIG.signupUrl, label: CONFIG.signupLabel || 'Get release updates' },
   };
   var placeholders = !!CONFIG.previewPlaceholders;
   [].forEach.call(document.querySelectorAll('[data-link]'), function (a) {
@@ -485,32 +487,149 @@
     p.hidden = false;
   });
 
-  // "Send this to myself": opens the phone's share sheet (or pre-filled email) with every
-  // install command and repository in the page's Hop -> Notebook -> Mybot -> Writer order.
-  function sendText() {
-    var lines = ['Open Lab Interfaces for Agentic Science (Hop + Nebula)',
-      'Zhou Lab, University of Chicago. PSB 2027, board 52.', ''];
-    [].forEach.call(document.querySelectorAll('section.tool'), function (s) {
-      var cmd = s.querySelector('[data-copy]'), repo = s.querySelector('a.repo');
-      lines.push(s.querySelector('h2').textContent.trim());
-      if (cmd) lines.push(cmd.dataset.copy);
-      if (repo) lines.push(repo.href);
-      lines.push('');
-    });
-    return lines.join('\n');
-  }
-  var pageUrl = CONFIG.shareUrl || location.href.split(/[?#]/)[0];
-  [].forEach.call(document.querySelectorAll('[data-send]'), function (b) {
-    b.addEventListener('click', function () {
-      var title = 'Hop & Nebula: open lab interfaces for agentic science';
-      var text = sendText();
-      var mail = function () {
-        location.href = 'mailto:?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(text + 'Demos: ' + pageUrl + '\n');
+  // Inline email sign-up forms (hero toggle drawer + "Talk to us" inline box).
+  if (hasInlineSignup) {
+    var signupAction = CONFIG.signupFormAction || '';
+    var emailField = CONFIG.signupEmailField || 'email';
+    var signupToggle = document.querySelector('[data-signup-toggle]');
+    var heroDrawer = document.getElementById('hero-signup-wrap');
+    var footerForm = document.getElementById('updates');
+    if (signupToggle && heroDrawer) {
+      signupToggle.textContent = CONFIG.signupLabel || 'Get release updates';
+      signupToggle.hidden = false;
+      var openHeroSignup = function (focusNow) {
+        heroDrawer.hidden = false;
+        signupToggle.setAttribute('aria-expanded', 'true');
+        var inp = heroDrawer.querySelector('input[type="email"]');
+        if (focusNow && inp) inp.focus();
       };
-      if (navigator.share) {
-        navigator.share({ title: title, text: text, url: pageUrl })
-          .catch(function (e) { if (!e || e.name !== 'AbortError') mail(); });
-      } else mail();
+      signupToggle.addEventListener('click', function () {
+        if (heroDrawer.hidden) openHeroSignup(true);
+        else { heroDrawer.hidden = true; signupToggle.setAttribute('aria-expanded', 'false'); }
+      });
+      if (location.hash === '#updates' || location.hash === '#signup') openHeroSignup(true);
+    }
+    if (footerForm) footerForm.hidden = false;
+
+    // Accessible :user-invalid + ARIA synchronization and polite error live region.
+    var supportsUserInvalid = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('selector(:user-invalid)');
+    var dirtyFields = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
+    var flaggedFields = typeof WeakSet !== 'undefined' ? new WeakSet() : null;
+    var announcedFields = typeof WeakSet !== 'undefined' ? new WeakSet() : null;
+    var liveRegion = el('div', { 'aria-live': 'polite', 'class': 'visually-hidden' });
+    document.body.appendChild(liveRegion);
+    var liveTimer = null;
+
+    var linkFieldError = function (input, shown) {
+      var errId = input.dataset && input.dataset.error;
+      if (!errId) return;
+      var ids = (input.getAttribute('aria-describedby') || '').split(/\s+/).filter(function (x) { return x && x !== errId; });
+      if (shown) ids.push(errId);
+      if (ids.length) input.setAttribute('aria-describedby', ids.join(' '));
+      else input.removeAttribute('aria-describedby');
+    };
+
+    var syncEmailValidity = function (input, shouldAnnounce, forceChecked) {
+      var state = dirtyFields ? (dirtyFields.get(input) || { edited: false, blurred: false }) : { edited: true, blurred: true };
+      var isInvalid = false;
+      if (supportsUserInvalid && !forceChecked) {
+        isInvalid = input.matches(':user-invalid');
+      } else {
+        isInvalid = (forceChecked || (state.edited && state.blurred)) && !input.validity.valid;
+      }
+      input.classList.toggle('user-invalid-fallback', isInvalid);
+      if (isInvalid) {
+        input.setAttribute('aria-invalid', 'true');
+        linkFieldError(input, true);
+        if (flaggedFields) flaggedFields.add(input);
+        if (shouldAnnounce && (!announcedFields || !announcedFields.has(input))) {
+          if (announcedFields) announcedFields.add(input);
+          var errNode = document.getElementById(input.dataset.error);
+          if (errNode) {
+            clearTimeout(liveTimer);
+            liveRegion.textContent = '';
+            liveTimer = setTimeout(function () { liveRegion.textContent = errNode.textContent.replace(/\s+/g, ' ').trim(); }, 450);
+          }
+        }
+      } else if (!flaggedFields || flaggedFields.has(input) || input.getAttribute('aria-invalid') !== 'true') {
+        input.setAttribute('aria-invalid', 'false');
+        linkFieldError(input, false);
+        if (flaggedFields) flaggedFields.delete(input);
+        if (announcedFields) announcedFields.delete(input);
+        clearTimeout(liveTimer);
+        liveRegion.textContent = '';
+      }
+    };
+
+    [].forEach.call(document.querySelectorAll('[data-signup-form]'), function (form) {
+      if (signupAction) form.setAttribute('action', signupAction);
+      var input = form.querySelector('input[type="email"]');
+      var hp = form.querySelector('input[name="website_hp"]');
+      var btn = form.querySelector('button[type="submit"]');
+      var status = form.querySelector('.signup-status');
+      if (!input || !btn || !status) return;
+      input.setAttribute('name', emailField);
+
+      input.addEventListener('input', function () {
+        if (dirtyFields) {
+          var st = dirtyFields.get(input) || { edited: false, blurred: false };
+          st.edited = true;
+          dirtyFields.set(input, st);
+        }
+        input.setCustomValidity('');
+        syncEmailValidity(input, false, false);
+      });
+      input.addEventListener('blur', function () {
+        if (dirtyFields) {
+          var st = dirtyFields.get(input) || { edited: false, blurred: false };
+          st.blurred = true;
+          dirtyFields.set(input, st);
+        }
+        syncEmailValidity(input, true, false);
+      });
+
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var val = (input.value || '').trim();
+        if (!val || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val) || !input.validity.valid) {
+          if (!input.validity.valid) input.setCustomValidity('');
+          else input.setCustomValidity('Enter a valid email address.');
+          if (announcedFields) announcedFields.add(input);
+          syncEmailValidity(input, false, true);
+          input.focus();
+          return;
+        }
+        if (hp && hp.value) return; // Honeypot caught a bot
+
+        status.hidden = false;
+        status.classList.remove('is-error');
+        if (!signupAction) {
+          status.textContent = 'Preview ready \u2014 connect a 1-field Google Form link in config.js to collect emails.';
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = 'Saving\u2026';
+        var body = new URLSearchParams();
+        body.append(emailField, val);
+        var mode = CONFIG.signupFormMode === 'cors' ? 'cors' : 'no-cors';
+        fetch(signupAction, {
+          method: 'POST',
+          mode: mode,
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8', 'Accept': 'application/json' },
+          body: body.toString()
+        }).then(function (res) {
+          if (mode === 'cors' && !res.ok) throw new Error('HTTP ' + res.status);
+          input.value = '';
+          btn.textContent = 'Saved \u2713';
+          status.textContent = 'You\u2019re on the list \u2014 we\u2019ll email you when new releases ship.';
+        }).catch(function () {
+          btn.disabled = false;
+          btn.textContent = 'Notify me';
+          status.classList.add('is-error');
+          status.textContent = 'Could not reach the sign-up service. Check your connection and try again.';
+        });
+      });
     });
-  });
+  }
 })();

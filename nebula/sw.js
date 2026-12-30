@@ -2,7 +2,7 @@
 // Visitors' phones never install it, and hub.js unregisters any leftover booth worker on
 // the regular visitor view so testing ?booth never leaves stale cached videos behind.
 
-const VERSION = '11';
+const VERSION = '14';
 const CACHE = 'nebula-booth-v' + VERSION;
 const V = '?v=' + VERSION;
 const FILES = [

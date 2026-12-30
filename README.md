@@ -1,7 +1,7 @@
 # Nebula & Hop: Open Lab Interfaces for Agentic Science
 
 Pacific Symposium on Biocomputing (PSB) 2027 poster, board 52.
-Kathleen Chen, Jian Zhou · Zhou Lab, University of Chicago
+Kathy Chen, Jian Zhou · Zhou Lab, University of Chicago
 
 | | |
 |---|---|
@@ -34,7 +34,7 @@ small. After a push, open the live page and check it.
 
 | Path | What it is | Edit by hand? |
 |---|---|---|
-| `nebula/index.html` | All of the page's text and structure (Hop → Notebook → Mybot → Writer) | Yes |
+| `nebula/index.html` | All of the page's text and structure (Hop → Notebook → mybot → Writer) | Yes |
 | `nebula/hub.css` | Styles | Yes |
 | `nebula/hub.js` | Film switcher, clip playback, booth view, sound toggle, share button | Yes |
 | `nebula/config.js` | Settings: `filmsEnabled`, `eveningNote`, follow link, contact email, sign-up link, version | Yes |

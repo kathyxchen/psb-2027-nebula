@@ -1,7 +1,7 @@
 // Settings for zhoulab.io/nebula that are decisions, not code.
 window.NEBULA_CONFIG = {
   // Bump after rebuilding clips or films so phones and the booth iPad fetch new videos.
-  version: '11',
+  version: '14',
 
   // Show the vertical intro film at the top of the page and in the booth iPad view.
   // Keep local until both authors confirm the film cut is ready to publish.
@@ -14,23 +14,26 @@ window.NEBULA_CONFIG = {
   // their addresses exist, so the layout can be judged. They go nowhere when
   // tapped. Before the poster session, fill in followUrl and contactEmail below
   // or set this to false.
-  previewPlaceholders: true,
+  previewPlaceholders: false,
 
   // Two optional buttons, shown at the top of the page and again under
   // "Talk to us". Each appears only when its address is filled in (https://...).
 
   // Follow: the lab's social account (X, Bluesky, ...).
-  followUrl: '',
-  followLabel: 'Follow the lab',
+  followUrl: 'https://x.com/zhou_jian',
+  followLabel: 'Follow @zhou_jian',
 
   // Contact: an address visitors can write to, shown under "Talk to us".
   // This page is public, so use one you want published.
   contactEmail: '',
 
-  // The address "Send this to myself" passes on (zhoulab.io/nebula redirect is live).
-  shareUrl: 'https://zhoulab.io/nebula',
-
-  // Sign up: for people who want to hear more (Substack, mailing list, form).
+  // Sign up: either an external URL (signupUrl) OR an inline email box right on the page
+  // (signupFormAction + signupEmailField, e.g. backed by a 1-field Google Form -> Google Sheet).
+  // Run `node ../hub/wire-google-form.mjs "<google-form-link>"` to fill these in automatically.
   signupUrl: '',
-  signupLabel: 'Stay in touch',
+  signupLabel: 'Get release updates',
+  signupFormAction: 'https://docs.google.com/forms/d/e/1FAIpQLSec4WBpIDQBuJ6Ks5xDiYsl1HrWKvq--aqnzlTw_NSOXSnJLw/formResponse',
+  signupEmailField: 'entry.1568200880',
+  signupFormMode: 'no-cors',
+  signupPreview: false,
 };
